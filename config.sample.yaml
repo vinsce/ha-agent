@@ -1,0 +1,34 @@
+mqtt:
+  host: localhost
+  port: 1883
+  user: ha-agent
+  password: secret
+  discovery_prefix: homeassistant
+  topic_prefix: homelab
+  retain: true
+  publish_interval: 30
+
+device:
+  identifiers:
+    - my_host_id
+  name: My Host
+  model: "Host Model"
+  manufacturer: "Host Manufacturer"
+  # Optional network interface to get IP and MAC addresses, to be used as additional identifiers
+  network_interface: eth0
+
+metrics:
+  - name: CPU Load
+    mqtt_topic: cpu
+    type: shell
+    command: "cat /proc/loadavg | awk '{print $1}'"
+    ha:
+      icon: "mdi:cpu-64-bit"
+      state_class: "measurement"
+      unit: ""
+
+commands:
+  - name: Reboot Server
+    mqtt_topic: reboot_server
+    type: shell
+    command: "reboot"
